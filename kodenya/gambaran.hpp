@@ -53,7 +53,7 @@ struct Buku{
     // stok buku yang masih tersedia
     int stok;
     // berapa kalikah si buku ini dipinjam
-    int Tdipinjam;
+    int TotalDiPinjam;
 };
 
 // struktur data untuk menyimpan data transaksi dari peminjaman buku
@@ -61,7 +61,7 @@ struct Transaksi{
     // nomor dari transaksi
     int nomor;
     // nomor anggota yang meminjam buku
-    string id;
+    string id_anggota;
     // buku yg dipinjam nya
     string KodeBuku;
     // tanggal dipinjam nya buku terkait
@@ -134,6 +134,53 @@ bool Mengandung(const string& judul, const string& kata);
 // dan ini, utamanya untuk mengecek format awalannya
 bool FormatValid(const string& teks, const string& awalan);
 
+//kemudian ini  untuk, modul anggota
+// siapkan dulu array anggota nya
+void inisialisasi(DaftarAnggota& d, int KapasitasAwal);
+// kemudian ini untuk membebaskan memori array anggota agar tidak memicu memory leak
+void bebaskan(DaftarAnggota& d);
+// ini untuk menambahkan anggota baru
+bool TambahkanAnggota(DaftarAnggota& d, const Anggota& a);
+// lalu ini untuk mengubah data anggota yang sudah ada
+bool UbahAnggota(DaftarAnggota& d, const string& id, const string& NamaBaru, const string& ProdiBaru);
+// ini untuk mencari anggota, dan nantinya akan mengembalikan nullptr jika tidak ditemukan
+Anggota* MencariId(DaftarAnggota& d, const string& id);
+// kemudian untuk mencetak seluruh anggota dalam bentuk tabel digunakan ini
+void TampilkanHeaderAnggota(const DaftarAnggota& d);
 
+//untuk modul transaksi nya akan berbentuk seperti ini
+// siapakan dulu array transaksi nya
+void inisialisasi(DaftarTransaksi& d, int KapasitasAwal);
+// kemudian ini untuk membebaskan memori array transaksi agar tidak memicu memory leak
+void bebaskan(DaftarTransaksi& d);
+// ini untuk proses peminjaman bukunya
+bool PinjamBuku(DaftarTransaksi& t, DaftarBuku& b, DaftarAnggota& a, const string& idAg, const string& KodeBK, const Tanggal& tgl);
+// dan bagian ini untuk memproses pengembalian buku yang dipinjam
+bool KembalikanBuku(DaftarTransaksi& t, DaftarBuku& b, DaftarAnggota& a, int nomor, const Tanggal& tgl);
+// jika pengembalian terlamabat maka denda akan dihitung
+void HitungDenda(const Transaksi& tr, const Tanggal& tgl, int& HariTelat, int& Denda);
+// lalu untuk pengecekan bukunya akan dilakukan seperti ini
+bool SedangPinjam(const DaftarTransaksi& t, const string& kode);
+// dan memeriksa taanggal nya valid pada transaksi
+bool TanggalValid(const Tanggal& t);
+// ini akan digunakan jika, nanti selisih pengembalian nya itu dua hari
+int SelisihHari(const Tanggal& awal, const Tanggal& akhir);
+// lalu ini digunakan untuk menghitung tanggal setelah hari pengembalian 
+Tanggal TabmbahHari(const Tanggal& tgl, int jumalh);
+// kemudian untuk mencetak tanggal nya agar berbentuk day/month/year
+void CetakTanggal(const Tanggal& t);
+// dan ini digunakan untuk menjumlahkan jumlah semua denda
+int TotalDenda(const Transaksi arr[], int n);
+// lalu kemudian, untuk mencetak riwayat anggota yang melakukan transaksi
+int Riwayat(const Transaksi arr[], int n, const string& idAg);
 
+//dan ini untuk modul laporan nya
+// kita buat rekapan nya terlebih dahulu dengan
+void IsiRekapan(const DaftarTransaksi& t, const DaftarBuku& b, int rekap[][Jumlah_Bulan]);
+// kemudian ini untuk menghitung nomor kategori buku dengan pinjaman terbanyak
+int KategoriTerpopuler(const int rekap[][Jumlah_Bulan]);
+// lalu untuk mencetak rekap total nya yaitu dengan
+void TampilkanRekap(const int rekap[][Jumlah_Bulan], const string NamaKategori[]);
+
+// kemudian untuk ini untuk menandakan akhiran dari header nya itu sendiri
 #endif
