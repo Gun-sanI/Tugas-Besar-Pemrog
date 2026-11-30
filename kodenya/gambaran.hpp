@@ -16,7 +16,7 @@ const int Jumlah_Bulan = 12;
 // banyaknya buku yg bisa di pinjam
 const int Maks_Pinjaman = 3;
 // penentuan denda terlambat
-const int Denda_Tharina = 1000;
+const int Denda_Harian = 1000;
 // lama maksimal peminjaman buku
 const int Lama_Peminjaman = 7;
 
@@ -166,7 +166,7 @@ bool TanggalValid(const Tanggal& t);
 // ini akan digunakan jika, nanti selisih pengembalian nya itu dua hari
 int SelisihHari(const Tanggal& awal, const Tanggal& akhir);
 // lalu ini digunakan untuk menghitung tanggal setelah hari pengembalian 
-Tanggal TabmbahHari(const Tanggal& tgl, int jumalh);
+Tanggal TambahHari(const Tanggal& tgl, int jumalh);
 // kemudian untuk mencetak tanggal nya agar berbentuk day/month/year
 void CetakTanggal(const Tanggal& t);
 // dan ini digunakan untuk menjumlahkan jumlah semua denda

@@ -253,7 +253,7 @@ bool HapusBuku(DaftarBuku& d, const string& kode){
 
 // untuk buku yang sedang di pinjam, kami buat agar tidak boleh di hapus dulu
 bool HapusBukuAman(DaftarBuku& d, const DaftarTransaksi& t, const string& kode){
-    // jika di pinjam nanti buku tidak boleh di hapus
+    // jika di pinjam nanti, buku tidak boleh di hapus
     if (SedangPinjam(t, kode)) return false;
     // jika tidak di pinjam, proses bisa di lanjutkan
     return HapusBuku(d, kode);
