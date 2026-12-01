@@ -1,6 +1,5 @@
 #include "gambaran.hpp"
 #include <iostream>
-#include <string>
 using namespace std;
 
 // membuat array anggota
@@ -29,59 +28,38 @@ static void Perbesar(DaftarAnggota& d) {
     d.kapasitas = KapasitasBaru;
 }
 // mencari anggota berdasarkan ID
-int MencariId(const DaftarAnggota& d, string id) {
+Anggota* MencariId(DaftarAnggota& d, const string& id) {
     for (int i = 0; i < d.n; i++) {
         if (d.data[i].id == id) {
-            return i;
+            return &d.data[i];
         }
     }
-    return -1;
+    return nullptr;
 }
 // menambahkan anggota
-void TambahkanAnggota(DaftarAnggota& d) {
-    Anggota anggotaBaru;
-    cout << "\n=== TAMBAH ANGGOTA ===\n";
-    cout << "ID Anggota : ";
-    cin >> anggotaBaru.id;
-    // mengecek ID yang sudah digunakan
-    if (MencariId(d, anggotaBaru.id) != -1) {
-        cout << "ID anggota sudah terdaftar!\n";
-        return;
+bool TambahkanAnggota(DaftarAnggota& d, const Anggota& a) {
+    if (MencariId(d, a.id) != nullptr) {
+        return false;
     }
-    cin.ignore();
-    cout << "Nama       : ";
-    getline(cin, anggotaBaru.nama);
-    cout << "Prodi      : ";
-    getline(cin, anggotaBaru.prodi);
-    anggotaBaru.SedangMeminjam = 0;
-    // memperbesar array jika penuh
     if (d.n == d.kapasitas) {
         Perbesar(d);
     }
-    d.data[d.n] = anggotaBaru;
+    d.data[d.n] = a;
     d.n++;
-
-    cout << "Anggota berhasil ditambahkan!\n";
+    return true;
 }
 // mengubah data anggota
-void UbahAnggota(DaftarAnggota& d) {
-    string id;
-    cout << "\n=== UBAH ANGGOTA ===\n";
-    cout << "Masukkan ID anggota : ";
-    cin >> id;
-    int posisi = MencariId(d, id);
+bool UbahAnggota(DaftarAnggota& d, const string& id,
+                 const string& NamaBaru, const string& ProdiBaru) {
+    Anggota* anggota = MencariId(d, id);
 
-    if (posisi == -1) {
-        cout << "Anggota tidak ditemukan!\n";
-        return;
+    if (anggota == nullptr) {
+        return false;
     }
-    cin.ignore();
-    cout << "Nama baru  : ";
-    getline(cin, d.data[posisi].nama);
-    cout << "Prodi baru : ";
-    getline(cin, d.data[posisi].prodi);
+    anggota->nama = NamaBaru;
+    anggota->prodi = ProdiBaru;
 
-    cout << "Data anggota berhasil diubah!\n";
+    return true;
 }
 // menampilkan data anggota
 void TampilkanHeaderAnggota(const DaftarAnggota& d) {
@@ -92,7 +70,6 @@ void TampilkanHeaderAnggota(const DaftarAnggota& d) {
     }
     cout << "ID\t\tNama\t\tProdi\t\tPinjaman\n";
     cout << "-----------------------------------------------\n";
-
     for (int i = 0; i < d.n; i++) {
         cout << d.data[i].id << "\t"
              << d.data[i].nama << "\t"
