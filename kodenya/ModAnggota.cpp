@@ -1,4 +1,3 @@
-
 #include "gambaran.hpp"
 #include <iostream>
 #include <string>
@@ -61,6 +60,7 @@ void TambahkanAnggota(DaftarAnggota& d) {
     }
     d.data[d.n] = anggotaBaru;
     d.n++;
+
     cout << "Anggota berhasil ditambahkan!\n";
 }
 // mengubah data anggota
@@ -70,6 +70,7 @@ void UbahAnggota(DaftarAnggota& d) {
     cout << "Masukkan ID anggota : ";
     cin >> id;
     int posisi = MencariId(d, id);
+
     if (posisi == -1) {
         cout << "Anggota tidak ditemukan!\n";
         return;
@@ -79,18 +80,19 @@ void UbahAnggota(DaftarAnggota& d) {
     getline(cin, d.data[posisi].nama);
     cout << "Prodi baru : ";
     getline(cin, d.data[posisi].prodi);
-    cout << "Data anggota berhasil diubah!\n";
 
+    cout << "Data anggota berhasil diubah!\n";
+}
 // menampilkan data anggota
 void TampilkanHeaderAnggota(const DaftarAnggota& d) {
     cout << "\n========== DATA ANGGOTA ==========\n";
-
     if (d.n == 0) {
         cout << "Belum ada data anggota.\n";
         return;
     }
     cout << "ID\t\tNama\t\tProdi\t\tPinjaman\n";
     cout << "-----------------------------------------------\n";
+
     for (int i = 0; i < d.n; i++) {
         cout << d.data[i].id << "\t"
              << d.data[i].nama << "\t"
