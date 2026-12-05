@@ -1,6 +1,5 @@
 #include "gambaran.hpp"
 #include <iostream>
-using namespace std;
 
 // membuat array anggota
 void inisialisasi(DaftarAnggota& d, int KapasitasAwal) {
@@ -38,6 +37,13 @@ Anggota* MencariId(DaftarAnggota& d, const string& id) {
 }
 // menambahkan anggota
 bool TambahkanAnggota(DaftarAnggota& d, const Anggota& a) {
+    // penambahan = untuk validasi
+    if (!FormatValid(a.id, "AG-")){
+        return false;
+    }
+    if (a.nama.empty()){
+        return false;
+    }
     if (MencariId(d, a.id) != nullptr) {
         return false;
     }
@@ -45,6 +51,8 @@ bool TambahkanAnggota(DaftarAnggota& d, const Anggota& a) {
         Perbesar(d);
     }
     d.data[d.n] = a;
+    // penambahan = karena anggota baru jadi peminjaman 0
+    d.data[d.n].SedangMeminjam = 0;
     d.n++;
     return true;
 }
