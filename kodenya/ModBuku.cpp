@@ -85,7 +85,7 @@ static void Perbesar(DaftarBuku& d){
 }
 
 // Kemudian untuk menampilakn setiap header bukunya
-void TampilakanHeaderBuku() {
+void TampilkanHeaderBuku() {
     // untuk kolom kode buku, judul nuku, dan penulis nya mungkin akan seperti ini
     cout << left << setw(9) << "Kode" << setw(26) << "Judul" << setw(16) << "Penulsi" << setw(11) << "Kategori" << setw(7) << "Tahun" << setw(6) << "Stock" << "Dipinjam\n";
     //biar rapi(semoga rapi), kami tambahkan
@@ -99,7 +99,7 @@ void TampilkanBaris(const Buku& b){
 }
 
 // jika ingin mencetak kesemua buku maka
-void TampuilkanBuku(const DaftarBuku& d){
+void TampilkanBuku(const DaftarBuku& d){
     // cetak dulu judul komlomnya
     TampilkanHeaderBuku();
     // kemudian telursuri seleruh buku
@@ -179,7 +179,7 @@ void MencariJudul(const DaftarBuku& d, const string& kata){
     // siapkan dulu variabel untuk mengitung buku yang cocok
     int ketemu = 0;
     // dan nanti saat pencarian harus muncul judul judul yang di cari maka
-    TampilakanHeaderBuku();
+    TampilkanHeaderBuku();
     // sekarang fungsi akan menulusuri semua bukuny
     for (int i =0; i < d.n; i++){
         // cek judul yang memuat kata

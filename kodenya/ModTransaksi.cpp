@@ -269,7 +269,7 @@ int Riwayat(const Transaksi arr[], int n, const string& idAg){
 }
 
 // dan untuk rekapan nya, kita hitung dulu semau data nya
-void IsiRekap(const DaftarTransaksi& t, const DaftarBuku& b, int rekap[][Jumlah_Bulan]){
+void IsiRekapan(const DaftarTransaksi& t, const DaftarBuku& b, int rekap[][Jumlah_Bulan]){
     // maka dari itu telusuri dulu semua data pada kategori nya, dimana loop pertma ini kategori bukunya
     for (int k = 0; k < Jumlah_Kategori; k++){
         // dan ini untuk menulusuri setaip bulan nya
