@@ -1,7 +1,7 @@
 // uji.cpp - pengujian otomatis untuk program SiPus
 #include <iostream>
 #include <string>
-#include "gambaran.hpp"
+#include "sipus.h"
 
 using namespace std;
 

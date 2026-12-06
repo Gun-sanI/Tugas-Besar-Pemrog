@@ -1,4 +1,4 @@
-#include "gambaran.hpp"
+#include "sipus.h"
 #include <iostream>
 
 // membuat array anggota

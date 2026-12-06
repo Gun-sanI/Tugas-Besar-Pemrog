@@ -1,7 +1,7 @@
 // menggunakan library cin, cout dan untuk setw. lalu penggunaan prototipe yg sudah di buat
 #include <iostream>
 #include <iomanip>
-#include "gambaran.hpp"
+#include "sipus.h"
 
 // kami buat dulu fungsi untuk mengatur array nya
 void inisialisasi(DaftarTransaksi& d, int KapasitasAwal){

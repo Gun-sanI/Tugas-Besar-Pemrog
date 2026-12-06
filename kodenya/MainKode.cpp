@@ -2,7 +2,7 @@
 #include <iostream>
 // sstream kami pakai agar tanggal bisa terbaca sebagai int, karena kami menggunakan format d/m/y
 #include <sstream>
-#include "gambaran.hpp"
+#include "sipus.h"
 
 // pertama-tama kami bikin nama kategori dari bukunya dulu
 const string Nama_Kategori[Jumlah_Kategori] = {"Pemrograman", "Basis Data", "Jaringan", "Matematika", "Umum"};

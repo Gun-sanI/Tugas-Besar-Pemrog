@@ -5,7 +5,7 @@
 // lalu untuk mengatur huruf pada pencarian nanitnya
 #include <cctype>
 // dan prototype fungsi yang kami buat
-#include "gambaran.hpp"
+#include "sipus.h"
 
 // pertama-tama kami membuat fungsi untuk mengubah teks menjadi huruf kecil
 string HurufKecil(const string& s){
