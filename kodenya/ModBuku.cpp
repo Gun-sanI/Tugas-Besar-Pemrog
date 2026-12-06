@@ -123,22 +123,20 @@ static bool HarusSebelum(const Buku& a, const Buku& b, int mode){
 
 // kemudian untuk selection sort nya
 void UrutkanBuku(DaftarBuku& d, int mode){
-    //untuk semua posisi yang sudah terisi
-    for ( int i = 0; i < d.n - 1; i++){
-        // kami anggap posisi i sebagai posisis terbaik
-        int pilihan = 1;
-        // lalu cari posisi yang lebih tepat pada sisa array
-        for (int j =0; j < d.n; j++){
-            // kemudian simpan posisi tersebut
-            if (HarusSebelum(d.data[j], d.data[pilihan], mode)) pilihan = j;
+    // Telusuri setiap posisi yang perlu diurutkan
+    for (int i = 0; i < d.n - 1; i++){
+        // Anggap data pada posisi i sebagai data terbaik sementara
+        int pilihan = i;
+        // Cari data yang seharusnya berada di posisi i
+        for (int j = i + 1; j < d.n; j++){
+            if (HarusSebelum(d.data[j], d.data[pilihan], mode)){
+                pilihan = j;
+            }
         }
-        // jika posisi yang disimpan berbeda maka
+        // Tukar data jika ditemukan posisi yang lebih tepat
         if (pilihan != i){
-            // simpan dulu record utuh sementara
             Buku temp = d.data[i];
-            // kemudian tukar record tersebut
             d.data[i] = d.data[pilihan];
-            // dan selesaikan penukaran yang sudah dilakukan
             d.data[pilihan] = temp;
         }
     }
@@ -195,8 +193,6 @@ void MencariJudul(const DaftarBuku& d, const string& kata){
     // jika tidak ada kata yang cocok maka tampilkan tidak ada
     if (ketemu == 0) cout << "(Tidak ada buku yang ditemukan)\n";
 }
-
-
 // lalu kami bikn  fungsi untuk menambahkan buku
 bool TambahkanBuku(DaftarBuku& d, const Buku& b){
     // untuk format penamaan bukunya nanti kami pakai format "BK-xxx"

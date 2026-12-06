@@ -196,7 +196,7 @@ bool KembalikanBuku(DaftarTransaksi& t, DaftarBuku& b, DaftarAnggota& a, int nom
         // jika tidak, lanjut dengan memvalidasi tanggal nya di;i
         if (SelisihHari(tr.TglPinjam, tgl) < 0) return false;
         // kemudian cari bukunya
-        Buku* bk = MencariKode(b, tr.id_anggota);
+        Buku* bk = MencariKode(b, tr.KodeBuku);
         // dan cari anggota yang meminjamnya
         Anggota* ag = MencariId(a, tr.id_anggota);
         // jikalau buku atau anggota tidak ditemukan, pasti ada yang salah, maka dari itu
@@ -313,7 +313,7 @@ int KategoriTerpopuler(const int rekap[][Jumlah_Bulan]){
         // kemudian hitung total yang sekarang ini dengan
         if (total > TotalTerbaik){
             // simpan total yang terbesar
-            TotalTerbaik = terbaik;
+            TotalTerbaik = total;
             // simpan kategorinya
             terbaik = k;
         }
